@@ -5,7 +5,7 @@ Librería de interfaz para Roblox en Luau. Ejemplo completo en `Example.lua`.
 ## Carga
 
 ```lua
-local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/obscuraae/Window/refs/heads/main/obscura.lua"))()
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/obscuravs/Window/refs/heads/main/obscura.lua"))()
 local Window = Library:CreateWindow({})
 local Tab = Window:Tab({ Title = "Principal", Icon = "house" })
 local Panel = Tab:Section({ Title = "Controles" })
@@ -24,8 +24,6 @@ Solo puede haber una ventana. Crear otra destruye la interfaz anterior.
 | Author | string | Version o "v1.0" | Texto bajo el título |
 | Version | string | | Se usa si no hay Author |
 | Icon | string | | Icono del título y del botón flotante |
-| Theme | string | "Obscura" | Tema inicial |
-| Accent | Color3 | | Acento, solo con el tema Obscura |
 | Size | UDim2 (offset) | 600x390 | Tamaño base |
 | MinSize | Vector2 | 500x320 | Mínimo al redimensionar |
 | MaxSize | Vector2 | 720x460 | Máximo al redimensionar |
@@ -33,6 +31,13 @@ Solo puede haber una ventana. Crear otra destruye la interfaz anterior.
 | ToggleKey | Enum.KeyCode | Insert | Abre y cierra |
 | DeferOpen | boolean | false | No muestra la ventana hasta FinishInitialization |
 | Systems | boolean | true | Agrega la sección Sistema Obscura |
+| Background | ID, URL o icono | | Fondo de la ventana |
+| ImageTransparency | 0 a 1 | 0.5 | Transparencia del fondo |
+| BackgroundIcon | ID, URL o icono | | Icono grande de fondo |
+| IconTransparency | 0 a 1 | 0.85 | Transparencia del icono de fondo |
+| FloatBackground | ID, URL o icono | | Fondo del botón flotante |
+| FloatTransparency | 0 a 1 | 0.2 | Transparencia de ese fondo |
+| FloatImage | ID, URL o icono | logo | Icono del botón flotante |
 
 ## Iconos
 
@@ -96,7 +101,7 @@ Métodos de Side: `Tab`, `Open`, `Close`, `Toggle`, `IsOpen`, `SetTitle`, `Destr
 | Flag | Clave para guardar el valor. Por defecto "Panel/Título" |
 | Locked | Inicia bloqueado |
 
-Code, Image, Gallery, Discord, Palette, MusicPlayer y Note no usan Icon. Image, Gallery, Discord, Palette y MusicPlayer tampoco usan Desc. Dos elementos con el mismo Flag se pisan al guardar.
+Code, Image, Gallery, Discord, MusicPlayer y Note no usan Icon. Image, Gallery, Discord y MusicPlayer tampoco usan Desc. Dos elementos con el mismo Flag se pisan al guardar.
 
 Métodos comunes del objeto devuelto (no en Divider, Space ni Table): `SetTitle`, `SetDesc`, `SetVisible(bool)`, `Lock`, `Unlock`, `Highlight`, `Destroy`.
 
@@ -167,9 +172,6 @@ Título grande. `Title`, `Desc`.
 `Items = {{Image, Title}}`, `Selected`, `TileSize` (80), `Radius`, `SelectedColor`, `Callback(indice, item)`.
 Métodos: `Select(indice, silent)`, `Get()`.
 
-### Palette
-Muestra los temas. `Callback(nombre)`. El tema no se aplica solo: usar `Window:SetTheme(nombre)`.
-
 ### Discord
 Acepta un string o `{Title, Link}` (`Url` es equivalente). Métodos: `SetLink(link)`, `GetLink()`.
 
@@ -208,9 +210,7 @@ Métodos: `Select(i)`, `Selected()`, `Add(nombre, i)`, `Set(i, nombre)`, `Remove
 | Destroy() | Elimina todo |
 | SetTitle(texto) / SetAuthor(texto) | Textos de arriba |
 | SetKey(key) / SetToggleKey(key) | Tecla del menú |
-| SetBackground(src, transparencia) | Imagen de fondo. nil la quita |
-| SetBackgroundTransparency(n) | 0 a 1 |
-| SetFloatImage(src) | Imagen del botón flotante |
+| SetBackgroundTransparency(n) | Transparencia de la ventana, 0 a 1 |
 
 ### Eventos
 
@@ -246,17 +246,37 @@ Window:Dialog({ Title = "", Content = "", Buttons = { { Title = "OK", Callback =
 
 ### Pestañas ocultas
 
-`SettingsTab()` y `ThemesTab()` crean y devuelven pestañas ocultas. Abrir con `Window:SelectTab(...)`.
+`SettingsTab()` crea y devuelve una pestaña oculta. `ThemesTab()` devuelve la misma. Abrir con `Window:SelectTab(...)`.
 
 ```lua
-Window:CreateTopbarButton(nil, "palette", function() Window:SelectTab(Window:ThemesTab()) end)
+Window:CreateTopbarButton(nil, "settings", function() Window:SelectTab(Window:SettingsTab()) end)
 ```
 
-### Temas
+### Imágenes y fondos
 
-`SetTheme(nombre)`, `SetAccent(Color3)`, `SetRainbow(bool)`.
+| Método | Efecto |
+|---|---|
+| SetBackground(src, transparencia) | Fondo de la ventana |
+| SetImageTransparency(n) | Transparencia del fondo |
+| SetBackgroundIcon(src, transparencia) | Icono grande de fondo |
+| SetIconTransparency(n) | Transparencia de ese icono |
+| SetFloatBackground(src, transparencia) | Fondo del botón flotante |
+| SetFloatTransparency(n) | Transparencia de ese fondo |
+| SetFloatImage(src) | Icono del botón flotante. Vacío vuelve al logo |
 
-Obscura, Navy, Azul, Cian, Turquesa, Esmeralda, Lima, Dorado, Naranja, Rojo, Carmesí, Rosa, Morado, Violeta, Café, Gris, Negro.
+`src` es un ID numérico, `rbxassetid://`, URL directa a una imagen o nombre de icono. `""` quita la imagen. Las URL necesitan `writefile` y `getcustomasset`.
+
+Paneles:
+
+```lua
+local Panel = Tab:Section({ Title = "Panel", Background = "ID", BackgroundTransparency = 0.6, BackgroundIcon = "star", IconTransparency = 0.8 })
+Panel:SetBackground("ID", 0.6)
+Panel:SetIcon("star", 0.8)
+```
+
+Avisos: `Window:Notify({ Title = "", Content = "", Background = "ID", ImageTransparency = 0.5 })`.
+
+Las imágenes de la ventana y del botón se guardan con las configs.
 
 ### Configuraciones
 
@@ -268,7 +288,7 @@ Obscura, Navy, Azul, Cian, Turquesa, Esmeralda, Lima, Dorado, Naranja, Rojo, Car
 
 ### Sin efecto
 
-`SetWatermark`, `SetFPS`, `SetClock`, `ToggleTransparency` existen por compatibilidad y no hacen nada.
+`SetWatermark`, `SetFPS`, `SetClock`, `ToggleTransparency`, `SetTheme`, `SetAccent`, `SetRainbow`, `OnThemeChanged` y el elemento `Palette` existen por compatibilidad y no hacen nada.
 
 ## Library
 
@@ -277,9 +297,8 @@ Obscura, Navy, Azul, Cian, Turquesa, Esmeralda, Lima, Dorado, Naranja, Rojo, Car
 | CreateWindow(config) | Crea la ventana |
 | Notify(opciones) | Aviso en la última ventana |
 | LoadImageId(src, fn) | Convierte src en imagen y llama a fn(id) |
-| OnThemeChanged(fn) | fn(tema, nombre) al cambiar de tema |
 | Theme | Colores actuales |
-| Themes / ThemeOrder | Temas disponibles |
+| Themes / ThemeOrder | Solo Obscura |
 | Fonts | Bold, Body, Medium |
 
 ## Sistema Obscura

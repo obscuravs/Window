@@ -1,8 +1,7 @@
-local Library=loadstring(game:HttpGet("https://raw.githubusercontent.com/obscuraae/Window/refs/heads/main/obscura.lua"))()
+local Library=loadstring(game:HttpGet("https://raw.githubusercontent.com/obscuravs/Window/refs/heads/main/obscura.lua"))()
 
 local Window=Library:CreateWindow({
     Author="v1.0",
-    Theme="Obscura",
     ToggleKey=Enum.KeyCode.Insert,
     DeferOpen=true,
 })
@@ -99,8 +98,16 @@ Notices:Button({Title="Diálogo",Text="Abrir",Callback=function()
 end})
 Notices:Button({Title="Cambiar etiqueta",Text="Cambiar",Callback=function()tag:SetTitle("Estable")end})
 
-local Look=Interface:SubTab("Temas")
-local Themes=Look:Section({Title="Colores",Icon="palette"})
-Themes:Palette({Title="Elige un tema",Callback=function(name)Window:SetTheme(name)end})
+local Pics=Interface:SubTab("Fondos")
+local Screen=Pics:Section({Title="Ventana",Icon="image",BackgroundIcon="image"})
+Screen:Input({Title="Fondo",Placeholder="ID o URL",Callback=function(v)Window:SetBackground(v)end})
+Screen:Slider({Title="Transparencia del fondo",Min=0,Max=95,Default=50,Suffix="%",Callback=function(v)Window:SetImageTransparency(v/100)end})
+Screen:Input({Title="Icono de fondo",Placeholder="ID, URL o icono",Callback=function(v)Window:SetBackgroundIcon(v)end})
+local Float=Pics:Section({Title="Botón flotante",Icon="circle"})
+Float:Input({Title="Fondo",Placeholder="ID o URL",Callback=function(v)Window:SetFloatBackground(v)end})
+Float:Input({Title="Icono",Placeholder="ID, URL o icono",Callback=function(v)Window:SetFloatImage(v)end})
+local Card=Pics:Section({Title="Panel"})
+Card:Input({Title="Fondo del panel",Placeholder="ID o URL",Callback=function(v)Card:SetBackground(v)end})
+Card:Input({Title="Icono del panel",Placeholder="ID, URL o icono",Callback=function(v)Card:SetIcon(v)end})
 
 Window:FinishInitialization(Main)
