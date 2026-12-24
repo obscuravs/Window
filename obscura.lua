@@ -9,79 +9,13 @@ local rgb=Color3.fromRGB
 local function gray(v)return rgb(v,v,v)end
 local white=rgb(255,255,255)
 local GLASS=0.02
-local function theme(top,mid,bottom,field)
-return{top=top,mid=mid,bottom=bottom,window=bottom:Lerp(mid,0.45),panel=mid,field=field,fieldStroke=field,border=field,stroke=field,strip=rgb(52,63,90),line=rgb(52,63,90),active=white,track=rgb(58,70,100),text=rgb(240,243,250),dim=rgb(160,170,192),value=rgb(196,205,224),faint=rgb(108,119,146),holder=rgb(120,131,158),winbtn=rgb(170,180,204)}
-end
-local function shift(color,hue,sat,val)
-local _,s,v=color:ToHSV()
-return Color3.fromHSV(hue,math.clamp(s*sat,0,1),math.clamp(v*val,0,1))
-end
-local Base=theme(rgb(36,42,62),rgb(30,40,62),rgb(10,15,30),rgb(36,46,70))
-local Themes={}
-local ThemeOrder={}
-local function addTheme(name,hue,sat,val,accent,glow)
-local data={}
-for key,color in pairs(Base)do
-data[key]=name=="Navy" and color or shift(color,hue,sat,val)
-end
-data.accent,data.glow=accent,glow
-data.hue,data.sat,data.val=hue,sat,val
-Themes[name]=data
-table.insert(ThemeOrder,name)
-end
-addTheme("Navy",0.62,1,1,rgb(214,224,248),rgb(92,170,255))
-addTheme("Azul",0.6,1.3,1.05,rgb(96,165,250),rgb(59,130,246))
-addTheme("Cian",0.52,1.2,0.95,rgb(103,232,249),rgb(34,211,238))
-addTheme("Turquesa",0.47,1.1,0.9,rgb(94,234,212),rgb(45,212,191))
-addTheme("Esmeralda",0.4,1.1,0.9,rgb(110,231,160),rgb(52,211,120))
-addTheme("Lima",0.24,1,0.85,rgb(190,242,100),rgb(163,230,53))
-addTheme("Dorado",0.11,1.05,0.9,rgb(250,204,92),rgb(234,179,8))
-addTheme("Naranja",0.065,1.15,0.95,rgb(253,160,80),rgb(249,115,22))
-addTheme("Rojo",0,1.15,0.95,rgb(248,113,113),rgb(239,68,68))
-do
-local red=Themes.Rojo
-local colors={
-top=rgb(20,13,17),mid=rgb(16,12,16),bottom=rgb(9,9,12),window=rgb(14,11,14),panel=rgb(19,13,17),
-field=rgb(40,21,27),fieldStroke=rgb(40,21,27),border=rgb(40,21,27),stroke=rgb(40,21,27),
-strip=rgb(74,30,38),line=rgb(74,30,38),track=rgb(70,34,41),text=rgb(245,240,241),
-dim=rgb(182,164,168),value=rgb(216,200,203),faint=rgb(132,108,113),holder=rgb(145,121,126),winbtn=rgb(192,172,176),
-}
-for key,color in pairs(colors)do
-red[key]=color
-end
-red.accent,red.glow,red.onAccent=rgb(204,32,48),rgb(222,40,55),white
-red.angle=-35
-red.gradient=ColorSequence.new({
-ColorSequenceKeypoint.new(0,rgb(140,16,24)),
-ColorSequenceKeypoint.new(0.16,rgb(72,13,19)),
-ColorSequenceKeypoint.new(0.34,rgb(22,11,15)),
-ColorSequenceKeypoint.new(0.5,rgb(12,12,16)),
-ColorSequenceKeypoint.new(0.66,rgb(14,11,15)),
-ColorSequenceKeypoint.new(0.84,rgb(42,12,17)),
-ColorSequenceKeypoint.new(1,rgb(90,14,20)),
-})
-red.public={Text=colors.text,Sub=colors.dim,Bg=colors.bottom,Panel=colors.panel,Element=rgb(30,17,22),ElementHover=colors.field,Off=colors.track,Border=colors.dim}
-end
-addTheme("Carmesí",0.96,1.25,0.9,rgb(244,80,110),rgb(220,20,60))
-addTheme("Rosa",0.91,0.95,1,rgb(249,168,212),rgb(236,72,153))
-addTheme("Morado",0.8,1.1,1,rgb(216,150,254),rgb(192,80,246))
-addTheme("Violeta",0.72,1.05,1.05,rgb(167,150,250),rgb(139,92,246))
-addTheme("Café",0.07,0.75,0.85,rgb(214,170,130),rgb(180,130,90))
-addTheme("Gris",0.62,0.12,0.95,rgb(209,213,219),rgb(156,163,175))
-addTheme("Negro",0,0,0.55,rgb(245,245,245),rgb(200,200,200))
-do
-addTheme("Obscura",0,0,1,rgb(206,207,210),rgb(176,178,184))
-table.insert(ThemeOrder,1,table.remove(ThemeOrder))
-local dark=Themes.Obscura
-local colors={
+local Obscura={
 top=rgb(24,24,26),mid=rgb(11,11,12),bottom=rgb(3,3,4),window=rgb(8,8,9),panel=rgb(15,15,16),
 field=rgb(32,32,35),fieldStroke=rgb(32,32,35),border=rgb(32,32,35),stroke=rgb(32,32,35),
-strip=rgb(54,55,59),line=rgb(54,55,59),track=rgb(58,59,63),text=rgb(236,237,239),
+strip=rgb(54,55,59),line=rgb(54,55,59),track=rgb(58,59,63),text=rgb(236,237,239),active=white,
 dim=rgb(162,163,168),value=rgb(200,201,205),faint=rgb(112,113,118),holder=rgb(128,129,134),winbtn=rgb(176,177,182),
+accent=rgb(206,207,210),glow=rgb(176,178,184),
 }
-for key,color in pairs(colors)do dark[key]=color end
-dark.public={Text=colors.text,Sub=colors.dim,Bg=colors.bottom,Panel=colors.panel,Element=rgb(22,22,24),ElementHover=colors.field,Off=colors.track,Border=colors.dim}
-end
 local packs={}
 for _,name in ipairs({"lucide","solar"})do
 local ok,result=pcall(function()
@@ -197,26 +131,10 @@ if typeof(value)=="EnumItem" then return value end
 local ok,key=pcall(function()return Enum.KeyCode[value] end)
 return ok and key or Enum.KeyCode.Unknown
 end
-local Library={Themes=Themes,ThemeOrder=ThemeOrder}
-Library.Theme={Accent=rgb(214,224,248),Text=rgb(240,243,250),Sub=rgb(160,170,192),Bg=rgb(8,12,22),Panel=rgb(21,27,43),Element=rgb(28,36,56),ElementHover=rgb(36,46,70),Off=rgb(58,70,100),Border=rgb(160,170,192),Danger=rgb(214,112,104)}
+local Library={Themes={Obscura=Obscura},ThemeOrder={"Obscura"}}
+Library.Theme={Accent=Obscura.accent,Text=Obscura.text,Sub=Obscura.dim,Bg=Obscura.bottom,Panel=Obscura.panel,Element=rgb(22,22,24),ElementHover=Obscura.field,Off=Obscura.track,Border=Obscura.dim,Danger=rgb(214,112,104)}
 Library.Fonts={Bold=Enum.Font.GothamBold,Body=Enum.Font.Gotham,Medium=Enum.Font.GothamMedium}
-local publicBase=table.clone(Library.Theme)
-local listeners={}
-local function publish(name,accent)
-local data=Themes[name]
-for key,color in pairs(publicBase)do
-if key~="Danger" then
-Library.Theme[key]=data.public and data.public[key] or name=="Navy" and color or shift(color,data.hue,data.sat,data.val)
-end
-end
-Library.Theme.Accent=accent
-for _,callback in ipairs(listeners)do
-task.spawn(callback,Library.Theme,name)
-end
-end
-function Library:OnThemeChanged(callback)
-table.insert(listeners,callback)
-end
+function Library:OnThemeChanged()end
 local function tween(object,time,props,style)
 local t=TweenService:Create(object,TweenInfo.new(time,style or Enum.EasingStyle.Quint,Enum.EasingDirection.Out),props)
 t:Play()
@@ -281,6 +199,26 @@ task.spawn(function()
 local image=resolveImage(src)
 if onReady and image~="" then onReady(image)end
 end)
+end
+local function backdrop(object,transparency)
+local token=0
+return function(src,value)
+token=token+1
+local id=token
+if value then transparency=value end
+if src==nil or src=="" then
+object.Image=""
+object.ImageTransparency=1
+return
+end
+object.ImageTransparency=transparency
+Library.LoadImageId(src,function(asset)
+if id==token then object.Image=asset end
+end)
+end,function(value)
+transparency=value
+if object.Image~="" then object.ImageTransparency=value end
+end
 end
 function Library:Notify(options)
 if self.LastWindow then self.LastWindow:Notify(options)end
@@ -389,24 +327,30 @@ keyField:Set(name)
 Window:SetKey(keyField:Get())
 end
 
-local lookPage,look=panel(settings,"Apariencia","Colores","palette")
-look:Palette({Title="Elige un tema",Callback=function(name)Window:SetTheme(name)end})
-local picker=look:Colorpicker({Title="Color de acento",Default=env.accent,Flag="Obscura/Acento",Callback=function(color)
-if Window._rainbowBox and Window._rainbowBox:Get()then Window._rainbowBox:Set(false)end
-Window:SetAccent(color)
-end})
-local rainbowBox=look:Toggle({Title="Arcoíris",Flag="Obscura/Arcoiris",Callback=function(on)Window:SetRainbow(on)end})
-Window._rainbowBox=rainbowBox
-Window._syncAccent=function(color)
-picker:Set(color,true)
-rainbowBox:Set(false,true)
+local _,art=panel(settings,"Apariencia","Fondos e iconos","image")
+local state=Window.Images
+local function source(title,key,apply)
+local box=art:Input({Title=title,Placeholder="ID, URL o icono",Value=state[key] or "",Flag="Obscura/Gestor/"..key,Callback=apply})
+table.insert(env.sync,function()box:Set(state[key] or "",true)end)
 end
-local art=lookPage:Section({Title="Imágenes",Icon="image"})
-art:Input({Title="Fondo (ID o URL)",Placeholder="ID",Flag="Obscura/Fondo",Callback=function(v)Window:SetBackground(v~="" and v or nil)end})
-art:Input({Title="Botón flotante (ID o URL)",Placeholder="ID",Flag="Obscura/Flotante",Callback=function(v)
-if v~="" then Window:SetFloatImage(v)end
+local function fade(title,key,initial,apply)
+local bar=art:Slider({Title=title,Min=0,Max=95,Value=state[key] or initial,Suffix="%",Flag="Obscura/Gestor/"..key,Callback=apply})
+table.insert(env.sync,function()bar:Set(state[key] or initial,true)end)
+end
+source("Fondo de la ventana","fondo",function(v)Window:SetBackground(v)end)
+fade("Transparencia del fondo","fondoT",50,function(v)Window:SetImageTransparency(v/100)end)
+source("Icono de fondo","icono",function(v)Window:SetBackgroundIcon(v)end)
+fade("Transparencia del icono","iconoT",85,function(v)Window:SetIconTransparency(v/100)end)
+source("Fondo del botón flotante","flotante",function(v)Window:SetFloatBackground(v)end)
+fade("Transparencia del botón","flotanteT",20,function(v)Window:SetFloatTransparency(v/100)end)
+source("Icono del botón flotante","flotanteI",function(v)Window:SetFloatImage(v)end)
+art:Button({Title="Quitar imágenes",Text="Quitar",Callback=function()
+Window:SetBackground("")
+Window:SetBackgroundIcon("")
+Window:SetFloatBackground("")
+Window:SetFloatImage("")
+for _,refresh in ipairs(env.sync)do refresh()end
 end})
-Window.Flags["Obscura/Tema"]={get=function()return Window.ThemeName end,set=function(name)Window:SetTheme(name)end}
 
 local _,files=panel(settings,"Configs","Configuraciones","save")
 local function names()
@@ -516,44 +460,23 @@ local painters,connections,rows,objects={},{},{},{}
 local onOpen,onClose,onDestroy={},{},{}
 local tabs=Window.Tabs
 local C={}
-local themeName=Themes[config.Theme] and config.Theme or "Obscura"
-Window.ThemeName=themeName
-local function themeAccent(name)
-if name=="Obscura" and typeof(config.Accent)=="Color3" then return config.Accent end
-return Themes[name].accent
-end
-local accent=themeAccent(themeName)
-local rainbowSwitch,accentPicker
+Window.ThemeName="Obscura"
+local accent=Obscura.accent
 local booting=config.DeferOpen==true
-local userScale,opened,rainbow,dragging,notifications=1,true,false,false,true
+local userScale,opened,dragging,notifications=1,true,false,true
 local toggleKey=config.ToggleKey or Enum.KeyCode.Insert
 local logo=iconId(config.Icon or "lucide:aperture")
 local baseSize=config.Size and Vector2.new(config.Size.X.Offset,config.Size.Y.Offset)or Vector2.new(600,390)
 local minSize=config.MinSize or Vector2.new(500,320)
 local maxSize=config.MaxSize or Vector2.new(720,460)
-local function applyPalette()
-for key,value in pairs(Themes[themeName])do
-C[key]=value
-end
-C.accent=accent
-end
-applyPalette()
-publish(themeName,accent)
-local function repaint()
-applyPalette()
-publish(themeName,accent)
-for _,painter in ipairs(painters)do
-painter()
-end
-end
+for key,value in pairs(Obscura)do C[key]=value end
 local function paint(painter)
 table.insert(painters,painter)
 painter()
 end
 local function skin(gradient,rotation,fallback)
-local data=Themes[themeName]
-gradient.Rotation=data.angle or rotation
-gradient.Color=data.gradient or fallback
+gradient.Rotation=rotation
+gradient.Color=fallback
 end
 local function bind(object,property,key)
 paint(function()object[property]=C[key] end)
@@ -724,8 +647,11 @@ make("UIStroke",{ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=white,Transpa
 local scale=make("UIScale",{},main)
 shadow(main,10)
 local mainBar=dragBar(main,110)
-local background=make("ImageLabel",{Size=UDim2.fromScale(1,1),BackgroundTransparency=1,ScaleType=Enum.ScaleType.Crop,ImageTransparency=0.8,Visible=false},main)
+local background=make("ImageLabel",{Size=UDim2.fromScale(1,1),BackgroundTransparency=1,ScaleType=Enum.ScaleType.Crop,Image="",ImageTransparency=1,ZIndex=0},main)
 corner(background,10)
+local watermark=make("ImageLabel",{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.66,0,0.55,0),Size=UDim2.fromOffset(220,220),BackgroundTransparency=1,ScaleType=Enum.ScaleType.Fit,Image="",ImageTransparency=1,ZIndex=0},main)
+local setBackground,fadeBackground=backdrop(background,0.5)
+local setWatermark,fadeWatermark=backdrop(watermark,0.85)
 local function fitScale()
 local view=workspace.CurrentCamera.ViewportSize
 local auto=math.min(1,view.X*0.7/baseSize.X,view.Y*0.78/baseSize.Y)
@@ -846,6 +772,11 @@ end
 floatIcon.AnchorPoint=Vector2.new(0.5,0.5)
 floatIcon.Position=UDim2.fromScale(0.5,0.5)
 local floatScale=make("UIScale",{},floating)
+floating.Image=""
+floating.ImageTransparency=1
+floating.ScaleType=Enum.ScaleType.Crop
+local setFloatBack,fadeFloatBack=backdrop(floating,0.2)
+local floatSize,customIcon,floatToken=floating.Size,nil,0
 connect(floating.MouseEnter,function()tween(floatScale,0.2,{Scale=1.08})end)
 connect(floating.MouseLeave,function()tween(floatScale,0.2,{Scale=1})end)
 local function run(callbacks)
@@ -995,6 +926,12 @@ corner(box,10)
 skin(make("UIGradient",{},box),60,ColorSequence.new(C.top,C.bottom))
 local edge=make("UIStroke",{ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=white,Transparency=1},box)
 local shine=make("Frame",{Position=UDim2.fromOffset(10,1),Size=UDim2.new(1,-20,0,1),BackgroundColor3=white,BackgroundTransparency=1},box)
+local art
+if options.Background then
+art=make("ImageLabel",{Size=UDim2.fromScale(1,1),BackgroundTransparency=1,ScaleType=Enum.ScaleType.Crop,Image="",ImageTransparency=1,ZIndex=0},box)
+corner(art,10)
+Library.LoadImageId(options.Background,function(id)art.Image=id end)
+end
 local badge=make("Frame",{Position=UDim2.new(0,8,0.5,-13),Size=UDim2.fromOffset(26,26),BackgroundColor3=tint,BackgroundTransparency=1},box)
 corner(badge,8)
 local icon=image(badge,options.Icon and iconId(options.Icon)or logo,5,5,16)
@@ -1029,6 +966,7 @@ tween(icon,time,{ImageTransparency=on and 0 or 1})
 tween(head,time,{TextTransparency=on and 0 or 1})
 tween(body,time,{TextTransparency=on and 0 or 1})
 tween(close,time,{TextTransparency=on and 0 or 1})
+if art then tween(art,time,{ImageTransparency=on and(options.ImageTransparency or 0.5)or 1})end
 end
 local gone=false
 local function dismiss()
@@ -1585,7 +1523,7 @@ local pill=rightBox(e,o.Text or "Run",92)
 if o.Variant=="Primary" or o.Color then
 paint(function()
 pill.BackgroundColor3=o.Color or C.accent
-pill.TextColor3=Themes[themeName].onAccent or C.bottom
+pill.TextColor3=C.bottom
 end)
 end
 local function press()fire(o.Callback)end
@@ -2162,33 +2100,10 @@ end
 function object:GetLink()return link end
 return e.finish(object)
 end
+-- se conserva vacío para que los scripts que lo llaman no fallen
 function Elements:Palette(o)
-local e=element(self,{Title=o.Title or "Paleta",Locked=o.Locked},0)
-bind(e.label,"TextColor3","text")
-local grid=autoFrame(e.content,{LayoutOrder=3})
-pad(grid,8,8,6,6)
-make("UIGridLayout",{CellSize=UDim2.fromOffset(70,64),CellPadding=UDim2.fromOffset(8,8),HorizontalAlignment=Enum.HorizontalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder},grid)
-local edges={}
-for index,name in ipairs(ThemeOrder)do
-local data=Themes[name]
-local cell=make("TextButton",{BackgroundTransparency=1,Text="",LayoutOrder=index},grid)
-local swatch=make("Frame",{Size=UDim2.fromOffset(70,44),BackgroundColor3=white},cell)
-corner(swatch,8)
-make("UIGradient",{Rotation=data.angle or 70,Color=data.gradient or ColorSequence.new(data.top,data.bottom)},swatch)
-edges[name]=make("UIStroke",{},swatch)
-local dot=make("Frame",{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(20,20),BackgroundColor3=data.accent},swatch)
-corner(dot,10)
-make("UIStroke",{Color=data.glow,Thickness=2},dot)
-text(cell,name,0,47,70,16,"dim",11,Enum.TextXAlignment.Center)
-feel(cell)
-cell.Activated:Connect(function()fire(o.Callback,name)end)
-end
-paint(function()
-for name,edge in pairs(edges)do
-edge.Color=name==themeName and C.accent or C.line
-edge.Thickness=name==themeName and 2 or 1
-end
-end)
+local e=element(self,{Title=o.Title or "Paleta"},0)
+e.holder.Visible=false
 return e.finish({})
 end
 function Elements:Group(o)
@@ -2470,12 +2385,13 @@ if type(o)=="string" then o={Title=o}end
 o=o or{}
 panels=panels+1
 local slot=autoFrame(column,{LayoutOrder=panels})
-local panel=autoFrame(slot,{BackgroundTransparency=0.93,BackgroundColor3=white})
+local panel=make("ImageLabel",{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=0.93,BackgroundColor3=white,ScaleType=Enum.ScaleType.Crop,Image="",ImageTransparency=1},slot)
 table.insert(page.cards,panel)
 corner(panel,8)
-list(panel,0)
+local content=autoFrame(panel)
+list(content,0)
 if o.Title then
-local top=frame(panel,0,0,0,43)
+local top=frame(content,0,0,0,43)
 top.Size=UDim2.new(1,0,0,43)
 local x=14
 if o.Icon then
@@ -2484,10 +2400,22 @@ x=36
 end
 text(top,o.Title,x,12,0,20,"text").Size=UDim2.new(1,-x - 14,0,20)
 end
-local body=autoFrame(panel,{LayoutOrder=1})
+local body=autoFrame(content,{LayoutOrder=1})
 list(body,0)
 pad(body,0,0,8,10)
 local section=setmetatable({name=o.Title or tab.name},Elements)
+local setPicture=backdrop(panel,0.6)
+local mark,setMark
+function section:SetBackground(src,transparency)setPicture(src,transparency)end
+function section:SetIcon(src,transparency)
+if not mark then
+mark=make("ImageLabel",{AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-10,0,8),Size=UDim2.fromOffset(56,56),BackgroundTransparency=1,ScaleType=Enum.ScaleType.Fit,Image="",ImageTransparency=1,ZIndex=0},panel)
+setMark=backdrop(mark,0.8)
+end
+setMark(src,transparency)
+end
+if o.Background then section:SetBackground(o.Background,o.BackgroundTransparency)end
+if o.BackgroundIcon then section:SetIcon(o.BackgroundIcon,o.IconTransparency)end
 local scroll=page.scroll
 function section:_body()
 return body,scroll
@@ -2689,21 +2617,7 @@ settingsTab:Toggle({Title="Notificaciones",Value=true,Callback=function(v)self:S
 settingsTab:Keybind({Title="Tecla del menú",Value=toggleKey,OnChange=function(key)self:SetKey(key)end})
 return settingsTab
 end
-local themesTab
-function Window:ThemesTab()
-if themesTab then return themesTab end
-themesTab=self:Tab({Title="Temas",Icon="palette",Hidden=true})
-themesTab:Section({Title="Temas de colores",Icon="palette"})
-themesTab:Palette({Title="Elige un tema",Callback=function(name)self:SetTheme(name)end})
-accentPicker=themesTab:Colorpicker({Title="Color de acento",Flag="Temas/Acento",Default=accent,Callback=function(color)
-rainbow=false
-if rainbowSwitch then rainbowSwitch:Set(false,true)end
-self:SetAccent(color)
-end})
-rainbowSwitch=themesTab:Toggle({Title="Arcoíris",Flag="Temas/Arcoiris",Callback=function(on)self:SetRainbow(on)end})
-themesTab:Button({Title="Volver al predeterminado",Text="Restaurar",Callback=function()self:SetTheme("Obscura")end})
-return themesTab
-end
+function Window:ThemesTab()return self:SettingsTab()end
 local lastTab
 local function openHidden(tab)
 if Window.Current==tab then
@@ -2714,17 +2628,6 @@ if Window.Current and not Window.Current.hidden then lastTab=Window.Current end
 Window:SelectTab(tab)
 end
 Window._extra=0
-local frames,elapsed=0,0
-connect(RunService.RenderStepped,function(delta)
-frames,elapsed=frames+1,elapsed+delta
-if rainbow then
-accent=Color3.fromHSV(os.clock()*0.08 % 1,0.82,1)
-end
-if elapsed>=0.1 then
-frames,elapsed=0,0
-if rainbow then repaint()end
-end
-end)
 function Window:SetWatermark()end
 function Window:SetFPS()end
 function Window:SetClock()end
@@ -2739,53 +2642,83 @@ author.Position=UDim2.fromOffset(51,33)
 end
 end
 function Window:SetAuthor(value)author.Text=value end
-function Window:SetTheme(name)
-if not Themes[name] then name="Obscura" end
-themeName=name
-self.ThemeName=name
-rainbow=false
-accent=themeAccent(name)
-closeProfile()
-closeDiscord()
-repaint()
-if rainbowSwitch then rainbowSwitch:Set(false,true)end
-if accentPicker then accentPicker:Set(accent,true)end
-if self._syncAccent then self._syncAccent(accent)end
-end
-function Window:SetAccent(color)
-if typeof(color)~="Color3" then return self:SetTheme("Obscura")end
-accent=color
-repaint()
-end
-function Window:SetRainbow(on)
-rainbow=on
-if not on then
-self:SetAccent(themeAccent(themeName))
-if accentPicker then accentPicker:Set(accent,true)end
-end
-end
+function Window:SetTheme()end
+function Window:SetAccent()end
+function Window:SetRainbow()end
 function Window:SetScale(percent)
 userScale=percent/100
 scale.Scale=fitScale()
 main.Size=UDim2.fromOffset(limit(main.Size.X.Offset,main.Size.Y.Offset))
 end
+local images,imageSync={},{}
+Window.Images=images
 function Window:SetBackground(src,transparency)
-background.Visible=src~=nil
-if transparency then background.ImageTransparency=transparency end
-if src then Library.LoadImageId(src,function(id)background.Image=id end)end
+images.fondo=src and tostring(src) or ""
+if transparency then images.fondoT=math.floor(transparency*100+0.5)end
+setBackground(src,transparency)
+end
+function Window:SetImageTransparency(value)
+images.fondoT=math.floor(value*100+0.5)
+fadeBackground(value)
+end
+function Window:SetBackgroundIcon(src,transparency)
+images.icono=src and tostring(src) or ""
+if transparency then images.iconoT=math.floor(transparency*100+0.5)end
+setWatermark(src,transparency)
+end
+function Window:SetIconTransparency(value)
+images.iconoT=math.floor(value*100+0.5)
+fadeWatermark(value)
 end
 function Window:SetBackgroundTransparency(value)main.BackgroundTransparency=value end
-function Window:SetFloatImage(src)
-Library.LoadImageId(src,function(id)
-if not floatIcon:IsA("ImageLabel")then
-floatIcon:Destroy()
-floatIcon=make("ImageLabel",{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),BackgroundTransparency=1},floating)
+function Window:SetFloatBackground(src,transparency)
+images.flotante=src and tostring(src) or ""
+if transparency then images.flotanteT=math.floor(transparency*100+0.5)end
+setFloatBack(src,transparency)
 end
+function Window:SetFloatTransparency(value)
+images.flotanteT=math.floor(value*100+0.5)
+fadeFloatBack(value)
+end
+function Window:SetFloatImage(src)
+images.flotanteI=src and tostring(src) or ""
+floatToken=floatToken+1
+local token=floatToken
+if images.flotanteI=="" then
+if customIcon then customIcon.Visible=false end
+floatIcon.Visible=true
+floating.Size=floatSize
+return
+end
+Library.LoadImageId(src,function(id)
+if token~=floatToken then return end
+if not customIcon then
+customIcon=make("ImageLabel",{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(28,28),BackgroundTransparency=1},floating)
+end
+customIcon.Image=id
+customIcon.Visible=true
+floatIcon.Visible=false
 floating.Size=UDim2.fromOffset(50,50)
-floatIcon.Size=UDim2.fromOffset(28,28)
-floatIcon.Image=id
 end)
 end
+local setters={
+{"fondo","fondoT","SetBackground","SetImageTransparency"},
+{"icono","iconoT","SetBackgroundIcon","SetIconTransparency"},
+{"flotante","flotanteT","SetFloatBackground","SetFloatTransparency"},
+{"flotanteI",nil,"SetFloatImage"},
+}
+Window.Flags["Obscura/Imagenes"]={get=function()return table.clone(images)end,set=function(saved)
+for _,item in ipairs(setters)do
+local key,level,apply,fadeTo=item[1],item[2],item[3],item[4]
+if saved[key] then Window[apply](Window,saved[key])end
+if level and saved[level] then Window[fadeTo](Window,saved[level]/100)end
+end
+for _,refresh in ipairs(imageSync)do refresh()end
+end}
+if config.Background then Window:SetBackground(config.Background,config.ImageTransparency)end
+if config.BackgroundIcon then Window:SetBackgroundIcon(config.BackgroundIcon,config.IconTransparency)end
+if config.FloatBackground then Window:SetFloatBackground(config.FloatBackground,config.FloatTransparency)end
+if config.FloatImage then Window:SetFloatImage(config.FloatImage)end
 function Window:LockAll()
 for _,object in ipairs(objects)do object:Lock()end
 end
@@ -2811,15 +2744,7 @@ local ok,data=pcall(function()
 return HttpService:JSONDecode(readfile(path(name)))
 end)
 if not ok then return false end
-local order={}
-for flag in pairs(data)do table.insert(order,flag)end
-local function rank(flag)
-if flag=="Obscura/Tema" then return 1 end
-return flag:find("Arcoiris$")and 3 or 2
-end
-table.sort(order,function(a,b)return rank(a)<rank(b)end)
-for _,flag in ipairs(order)do
-local value=data[flag]
+for flag,value in pairs(data)do
 local item=self.Flags[flag]
 if item then
 if type(value)=="table" and value.hex then value=Color3.fromHex(value.hex)end
@@ -2829,7 +2754,7 @@ end
 return true
 end
 if config.Systems~=false then
-buildSystems(Window,{gui=gui,accent=accent,toggleKey=toggleKey,resizable=resizable,sizes={minSize,baseSize,maxSize}})
+buildSystems(Window,{gui=gui,sync=imageSync,toggleKey=toggleKey,resizable=resizable,sizes={minSize,baseSize,maxSize}})
 end
 if not booting then animate(true)end
 Library.LastWindow=Window
